@@ -773,10 +773,118 @@ _LETRAS_CHICA = {
     "<": "001,010,100,010,001,000", ">": "100,010,001,010,100,000",
 }
 LETRAS_CHICA = {k: v.split(",") for k, v in _LETRAS_CHICA.items()}
+
+# Letra pixel art dedicada para los diálogos de los actores (con mayúsculas, minúsculas y tildes).
+_LETRAS_DIALOGO = {
+    # Mayúsculas (A-Z)
+    "A": "00000,01110,10001,10001,11111,10001,10001,10001,00000",
+    "B": "00000,11110,10001,10001,11110,10001,10001,11110,00000",
+    "C": "00000,01110,10001,10000,10000,10000,10001,01110,00000",
+    "D": "00000,11110,10001,10001,10001,10001,10001,11110,00000",
+    "E": "00000,11111,10000,10000,11110,10000,10000,11111,00000",
+    "F": "00000,11111,10000,10000,11110,10000,10000,10000,00000",
+    "G": "00000,01110,10001,10000,10111,10001,10001,01111,00000",
+    "H": "00000,10001,10001,10001,11111,10001,10001,10001,00000",
+    "I": "000,111,010,010,010,010,010,111,000",
+    "J": "00000,00111,00010,00010,00010,00010,10010,01100,00000",
+    "K": "00000,10001,10010,10100,11000,10100,10010,10001,00000",
+    "L": "00000,10000,10000,10000,10000,10000,10000,11111,00000",
+    "M": "00000,10001,11011,10101,10101,10001,10001,10001,00000",
+    "N": "00000,10001,11001,11001,10101,10011,10011,10001,00000",
+    "O": "00000,01110,10001,10001,10001,10001,10001,01110,00000",
+    "P": "00000,11110,10001,10001,11110,10000,10000,10000,00000",
+    "Q": "00000,01110,10001,10001,10001,10101,10010,01101,00001",
+    "R": "00000,11110,10001,10001,11110,10100,10010,10001,00000",
+    "S": "00000,01111,10000,10000,01110,00001,00001,11110,00000",
+    "T": "00000,11111,00100,00100,00100,00100,00100,00100,00000",
+    "U": "00000,10001,10001,10001,10001,10001,10001,01110,00000",
+    "V": "00000,10001,10001,10001,10001,10001,01010,00100,00000",
+    "W": "00000,10001,10001,10001,10101,10101,11011,10001,00000",
+    "X": "00000,10001,10001,01010,00100,01010,10001,10001,00000",
+    "Y": "00000,10001,10001,01010,00100,00100,00100,00100,00000",
+    "Z": "00000,11111,00001,00010,00100,01000,10000,11111,00000",
+    # Minúsculas (a-z)
+    "a": "0000,0000,0000,0110,0001,0111,1001,0111,0000",
+    "b": "0000,1000,1000,1110,1001,1001,1001,1110,0000",
+    "c": "0000,0000,0000,0111,1000,1000,1000,0111,0000",
+    "d": "0001,0001,0001,0111,1001,1001,1001,0111,0000",
+    "e": "0000,0000,0000,0110,1001,1111,1000,0111,0000",
+    "f": "0000,0011,0100,1110,0100,0100,0100,0100,0000",
+    "g": "0000,0000,0000,0111,1001,1001,0111,0001,1110",
+    "h": "0000,1000,1000,1110,1001,1001,1001,1001,0000",
+    "i": "0,1,0,1,1,1,1,1,0",
+    "j": "00,01,00,01,01,01,01,01,10",
+    "k": "0000,1000,1000,1001,1010,1100,1010,1001,0000",
+    "l": "00,10,10,10,10,10,10,11,00",
+    "m": "00000,00000,00000,11010,10101,10101,10101,10101,00000",
+    "n": "0000,0000,0000,1110,1001,1001,1001,1001,0000",
+    "o": "0000,0000,0000,0110,1001,1001,1001,0110,0000",
+    "p": "0000,0000,0000,1110,1001,1001,1110,1000,1000",
+    "q": "0000,0000,0000,0111,1001,1001,0111,0001,0001",
+    "r": "0000,0000,0000,1011,1100,1000,1000,1000,0000",
+    "s": "0000,0000,0000,0111,1000,0110,0001,1110,0000",
+    "t": "000,010,010,111,010,010,010,011,000",
+    "u": "0000,0000,0000,1001,1001,1001,1001,0111,0000",
+    "v": "00000,00000,00000,10001,10001,01010,01010,00100,00000",
+    "w": "00000,00000,00000,10001,10101,10101,10101,01110,00000",
+    "x": "0000,0000,0000,1001,0110,0010,0110,1001,0000",
+    "y": "0000,0000,0000,1001,1001,1001,0111,0001,1110",
+    "z": "0000,0000,0000,1111,0010,0100,1000,1111,0000",
+    # Con tilde
+    "á": "0010,0100,0000,0110,0001,0111,1001,0111,0000",
+    "é": "0010,0100,0000,0110,1001,1111,1000,0111,0000",
+    "í": "01,10,00,01,01,01,01,11,00",
+    "ó": "0010,0100,0000,0110,1001,1001,1001,0110,0000",
+    "ú": "0010,0100,0000,1001,1001,1001,1001,0111,0000",
+    "ñ": "0101,1010,0000,1110,1001,1001,1001,1001,0000",
+    "ü": "1001,0000,0000,1001,1001,1001,1001,0111,0000",
+    "Á": "00010,00100,01110,10001,10001,11111,10001,10001,00000",
+    "É": "00010,00100,11111,10000,11110,10000,10000,11111,00000",
+    "Í": "010,100,111,010,010,010,010,111,000",
+    "Ó": "00010,00100,01110,10001,10001,10001,10001,01110,00000",
+    "Ú": "00010,00100,10001,10001,10001,10001,10001,01110,00000",
+    "Ñ": "01001,10010,10001,11001,10101,10011,10011,10001,00000",
+    "Ü": "01010,00000,10001,10001,10001,10001,10001,01110,00000",
+    # Números
+    "0": "00000,01110,10001,10011,10101,11001,10001,01110,00000",
+    "1": "00000,00100,01100,00100,00100,00100,00100,01110,00000",
+    "2": "00000,01110,10001,00001,00010,00100,01000,11111,00000",
+    "3": "00000,11110,00001,00001,01110,00001,00001,11110,00000",
+    "4": "00000,00010,00110,01010,10010,11111,00010,00010,00000",
+    "5": "00000,11111,10000,11110,00001,00001,10001,01110,00000",
+    "6": "00000,00110,01000,10000,11110,10001,10001,01110,00000",
+    "7": "00000,11111,00001,00010,00100,01000,01000,01000,00000",
+    "8": "00000,01110,10001,10001,01110,10001,10001,01110,00000",
+    "9": "00000,01110,10001,10001,01111,00001,00010,01100,00000",
+    # Puntuación
+    " ": "00,00,00,00,00,00,00,00,00",
+    ".": "0,0,0,0,0,0,0,1,0",
+    ",": "00,00,00,00,00,00,01,01,10",
+    ":": "0,0,0,1,0,0,0,1,0",
+    ";": "00,00,00,01,00,00,01,01,10",
+    "!": "1,1,1,1,1,1,0,1,0",
+    "¡": "1,0,1,1,1,1,1,1,0",
+    "?": "01110,10001,00001,00010,00100,00100,00000,00100,00000",
+    "¿": "00100,00000,00100,00100,01000,10000,10001,01110,00000",
+    '"': "101,101,000,000,000,000,000,000,000",
+    "'": "1,1,0,0,0,0,0,0,0",
+    "-": "000,000,000,000,111,000,000,000,000",
+    "+": "000,000,010,010,111,010,010,000,000",
+    "/": "00001,00010,00010,00100,00100,01000,01000,10000,00000",
+    "(": "01,10,10,10,10,10,10,01,00",
+    ")": "10,01,01,01,01,01,01,10,00",
+    "…": "00000,00000,00000,00000,00000,00000,00000,10101,00000",
+    "·": "0,0,0,0,1,0,0,0,0",
+    "<": "0001,0010,0100,1000,0100,0010,0001,0000,0000",
+    ">": "1000,0100,0010,0001,0010,0100,1000,0000,0000",
+    "%": "10001,10010,00010,00100,01000,01001,10001,00000,00000",
+}
+LETRAS_DIALOGO = {k: v.split(",") for k, v in _LETRAS_DIALOGO.items()}
+
 # letras con tilde: (letra base, tilde). La tilde se dibuja en 2 filas encima de la letra.
 _TILDES = {"agudo": ("00010", "00100"), "tilde": ("01001", "10010"), "diere": ("01010", "00000")}
 _TILDES_CHICA = {"agudo": ("0010", "0100"), "tilde": ("0101", "1010"), "diere": ("1001", "0000")}
-_FUENTE = [False]          # True = letra grande (solo diálogos y conflictos); False = letra chica
+_FUENTE = [False]          # True = letra grande; "dialogo" = letra diálogo; False = letra chica
 
 
 class fuente_grande:
@@ -788,8 +896,20 @@ class fuente_grande:
         _FUENTE.pop()
 
 
+class fuente_dialogo:
+    """with fuente_dialogo(): ... -> lo que se escriba adentro usa la letra de diálogo."""
+    def __enter__(self):
+        _FUENTE.append("dialogo")
+
+    def __exit__(self, *a):
+        _FUENTE.pop()
+
+
 def _glifos():
-    return (LETRAS, _TILDES) if _FUENTE[-1] else (LETRAS_CHICA, _TILDES_CHICA)
+    f = _FUENTE[-1]
+    if f == "dialogo":
+        return (LETRAS_DIALOGO, {})
+    return (LETRAS, _TILDES) if f else (LETRAS_CHICA, _TILDES_CHICA)
 ACENTOS = {"Á": ("A", "agudo"), "É": ("E", "agudo"), "Í": ("I", "agudo"), "Ó": ("O", "agudo"),
            "Ú": ("U", "agudo"), "Ñ": ("N", "tilde"), "Ü": ("U", "diere")}
 _CAMBIOS = {"—": "-", "–": "-", "…": "...", "“": "'", "”": "'", '"': "'", "«": "'", "»": "'", "’": "'",
@@ -800,12 +920,19 @@ _CACHE_TEXTO = {}
 def _limpiar(texto):
     for a, b in _CAMBIOS.items():
         texto = texto.replace(a, b)
+    if _FUENTE[-1] == "dialogo":
+        return texto
     return texto.upper()
 
 
 def ui_ancho(texto):
     """Ancho en píxeles de un texto con la letra pixel art."""
     total = 0
+    if _FUENTE[-1] == "dialogo":
+        for ch in _limpiar(texto):
+            g = LETRAS_DIALOGO.get(ch, LETRAS_DIALOGO.get(ch.upper(), LETRAS_DIALOGO["?"]))
+            total += len(g[0]) + 1
+        return max(0, total - 1)
     letras = _glifos()[0]
     for ch in _limpiar(texto):
         base = ACENTOS[ch][0] if ch in ACENTOS else ch
@@ -815,30 +942,40 @@ def ui_ancho(texto):
 
 def ui_texto(texto, color, sombra=UI_LINEA):
     """Devuelve una imagen del texto (con sombra de 1 píxel). Se guarda en memoria para no redibujar."""
-    grande = _FUENTE[-1]
-    clave = (texto, color, sombra, grande)
+    f = _FUENTE[-1]
+    clave = (texto, color, sombra, f)
     if clave in _CACHE_TEXTO:
         return _CACHE_TEXTO[clave]
     texto = _limpiar(texto)
-    LETRAS, _TILDES = _glifos()
-    s = pygame.Surface((ui_ancho(texto) + 2, 10 if grande else 9), pygame.SRCALPHA)
+    alto = 12 if f == "dialogo" else (10 if f else 9)
+    s = pygame.Surface((ui_ancho(texto) + 2, alto), pygame.SRCALPHA)
     for col, dx, dy in ((sombra, 1, 1), (color, 0, 0)):
         if col is None:
             continue
         x = 0
-        for ch in texto:
-            base, tilde = ACENTOS.get(ch, (ch, None))
-            g = LETRAS.get(base, LETRAS["?"])
-            for j, fila in enumerate(g):
-                for i, v in enumerate(fila):
-                    if v == "1":
-                        s.set_at((x + i + dx, 2 + j + dy), col)
-            if tilde:
-                for j, fila in enumerate(_TILDES[tilde]):
+        if f == "dialogo":
+            for ch in texto:
+                g = LETRAS_DIALOGO.get(ch, LETRAS_DIALOGO.get(ch.upper(), LETRAS_DIALOGO["?"]))
+                for j, fila in enumerate(g):
                     for i, v in enumerate(fila):
-                        if v == "1" and i < len(g[0]):
-                            s.set_at((x + i + dx, j + dy), col)
-            x += len(g[0]) + 1
+                        if v == "1":
+                            s.set_at((x + i + dx, 1 + j + dy), col)
+                x += len(g[0]) + 1
+        else:
+            LETRAS, _TILDES = _glifos()
+            for ch in texto:
+                base, tilde = ACENTOS.get(ch, (ch, None))
+                g = LETRAS.get(base, LETRAS["?"])
+                for j, fila in enumerate(g):
+                    for i, v in enumerate(fila):
+                        if v == "1":
+                            s.set_at((x + i + dx, 2 + j + dy), col)
+                if tilde:
+                    for j, fila in enumerate(_TILDES[tilde]):
+                        for i, v in enumerate(fila):
+                            if v == "1" and i < len(g[0]):
+                                s.set_at((x + i + dx, j + dy), col)
+                x += len(g[0]) + 1
     _CACHE_TEXTO[clave] = s
     return s
 
@@ -1148,7 +1285,7 @@ INICIO_HILO = (80, 456)                    # donde está María José en el plan
 CIERRE = [
     ("Yanela", "Empezamos con un centro de salud de papel y poco presupuesto."),
     ("Mónica", "Elegimos los 2 módulos que más importaban y resolvimos los conflictos con criterios, no a ojo."),
-    ("Geradth", "Y cada decisión se puede seguir de punta a punta en el expediente. Estamos listos para sus preguntas."),
+    ("Geradth", "Y cada decisión se puede seguir de punta a punta en el expediente."),
 ]
 CREDITOS = "Acori Y. · Candiotti M. · Gaitan G."
 
@@ -1923,7 +2060,7 @@ class Game:
                 self.menu["sel"] = (self.menu["sel"] + 1) % libres
             elif key in (pygame.K_e, pygame.K_RETURN, pygame.K_SPACE):
                 self._elegir_capitulo()
-            elif key == pygame.K_ESCAPE:
+            elif key in (pygame.K_ESCAPE, pygame.K_q):
                 self.menu = None
             return None
         if key == pygame.K_ESCAPE:
@@ -2614,12 +2751,23 @@ class Game:
             if fin:
                 fin()
 
+    def _modal_anterior(self):
+        m = self.modal
+        if m is None or m["i"] <= 0:
+            return
+        m["i"] -= 1
+        m["t"], m["sel"], m["msg"] = 9999, 0, None
+        m["elegidos"], m["bloq"], m["tachadas"] = set(), set(), set()
+
     def _texto_dialogo(self, p):
-        with fuente_grande():
+        with fuente_dialogo():
             return ui_partir(p["texto"], 270)
 
     def _modal_tecla(self, key):
         m = self.modal
+        if key in (pygame.K_q, pygame.K_BACKSPACE) and m["i"] > 0:
+            self._modal_anterior()
+            return
         p = m["paginas"][m["i"]]
         tipo = p["tipo"]
         sigue = key in (pygame.K_e, pygame.K_RETURN, pygame.K_SPACE)
@@ -3016,7 +3164,7 @@ class Game:
         return 70
 
     def _paginas_cierre(self):
-        return [dict(tipo="tarjeta", titulo="CIERRE", fuente="Paso a las preguntas (2.4)", icono="ok",
+        return [dict(tipo="tarjeta", titulo="CIERRE", fuente="", icono="ok",
                      lineas=sum(([(nombre.upper(), UI_ORO), (texto, UI_CREMA)] for nombre, texto in CIERRE), [])),
                 dict(tipo="fin")]
 
@@ -3264,9 +3412,12 @@ class Game:
             if tipo == "tarjeta":
                 yy = cuerpo_y
                 for texto, color in p.get("lineas", []):
-                    for l in ui_partir(texto, w - 18):
-                        s.blit(ui_texto(l, color), (x + 9, yy))
-                        yy += 10
+                    with fuente_dialogo():
+                        lineas_part = ui_partir(texto, w - 18)
+                    for l in lineas_part:
+                        with fuente_dialogo():
+                            s.blit(ui_texto(l, color), (x + 9, yy))
+                        yy += 11
                     yy += 3
                 if p.get("dibujo"):
                     p["dibujo"](s, x + 9, yy + 2, w - 18)
@@ -3282,16 +3433,30 @@ class Game:
             ui_rect(s, (62, 78, 116), x + 6, fy - 3, w - 12, 1)
             if p.get("fuente"):
                 s.blit(ui_texto("VER: " + p["fuente"], (110, 124, 160)), (x + 9, fy + 1))
-            hx = x + w - 10 - ui_ancho(pie) - 18
-            if tipo in ("modulos", "alternativas"):
-                hx -= 34
-                kx = hx
-                for k in ("W", "S"):
-                    kx += ui_tecla(s, kx, fy - 1, k) + 2
-                hx = kx + 6
-            if m["t"] > 8 or tipo != "tarjeta":
-                ui_tecla(s, hx, fy - 1, "E", (self.t // 24) % 2 == 1)
-                s.blit(ui_texto(pie, UI_CREMA), (hx + 13, fy + 1))
+            ex = x + w - 10 - ui_ancho(pie) - 18
+            if m["i"] > 0:
+                qw = ui_ancho("RETROCEDER") + 18
+                qx = ex - qw - 8
+                if tipo in ("modulos", "alternativas"):
+                    kx = qx - 34
+                    for k in ("W", "S"):
+                        kx += ui_tecla(s, kx, fy - 1, k) + 2
+                if m["t"] > 8 or tipo != "tarjeta":
+                    ui_tecla(s, qx, fy - 1, "Q", (self.t // 24) % 2 == 0)
+                    s.blit(ui_texto("RETROCEDER", UI_CREMA), (qx + 13, fy + 1))
+                    ui_tecla(s, ex, fy - 1, "E", (self.t // 24) % 2 == 1)
+                    s.blit(ui_texto(pie, UI_CREMA), (ex + 13, fy + 1))
+            else:
+                hx = ex
+                if tipo in ("modulos", "alternativas"):
+                    hx -= 34
+                    kx = hx
+                    for k in ("W", "S"):
+                        kx += ui_tecla(s, kx, fy - 1, k) + 2
+                    hx = kx + 6
+                if m["t"] > 8 or tipo != "tarjeta":
+                    ui_tecla(s, hx, fy - 1, "E", (self.t // 24) % 2 == 1)
+                    s.blit(ui_texto(pie, UI_CREMA), (hx + 13, fy + 1))
 
     _ui_modal_base = _ui_modal
 
@@ -3309,8 +3474,9 @@ class Game:
         n = self.npc_by_id[p["id"]]
         ui_rect(s, (0, 0, 0, 120), 0, 0, W, H)
         w = 214
-        nec = ui_partir(n["need"], w - 26)
-        h = 22 + 33 + 6 + 10 + 10 * len(nec) + 8 + 14
+        with fuente_dialogo():
+            nec = ui_partir(n["need"], w - 26)
+        h = 22 + 33 + 6 + 10 + 11 * len(nec) + 8 + 14
         x, y = (W - w) // 2, (H - h) // 2 - 4
         ui_marco(s, x, y, w, h)
         ui_rect(s, UI_FONDO2, x + 3, y + 3, w - 6, 13)
@@ -3341,11 +3507,17 @@ class Game:
         s.blit(ui_texto("NECESITA", UI_GRIS), (x + 8, yy))
         yy += 10
         for l in nec:
-            s.blit(ui_texto(l, UI_CREMA), (x + 8, yy))
-            yy += 10
+            with fuente_dialogo():
+                s.blit(ui_texto(l, UI_CREMA), (x + 8, yy))
+            yy += 11
         if m["t"] > 8:
             tw = ui_ancho("CONTINUAR")
             kx = x + w - 8 - tw - 5 - (ui_ancho("E") + 6)
+            if m["i"] > 0:
+                rw = ui_ancho("RETROCEDER")
+                kx_q = kx - 8 - rw - 5 - (ui_ancho("Q") + 6)
+                ui_tecla(s, kx_q, y + h - 17, "Q", (self.t // 24) % 2 == 0)
+                s.blit(ui_texto("RETROCEDER", UI_CREMA), (kx_q + ui_ancho("Q") + 6 + 5, y + h - 17))
             ui_tecla(s, kx, y + h - 17, "E", (self.t // 24) % 2 == 1)
             s.blit(ui_texto("CONTINUAR", UI_CREMA), (kx + ui_ancho("E") + 6 + 5, y + h - 17))
 
@@ -3368,6 +3540,9 @@ class Game:
                 s.blit(ui_texto(l, color), (x + 9, yy + 3))
                 yy += 10
         if p.get("abierto"):
+            if m["i"] > 0:
+                ui_tecla(s, x + bw - 165, y + bh - 17, "Q", (self.t // 24) % 2 == 0)
+                s.blit(ui_texto("RETROCEDER", UI_CREMA), (x + bw - 152, y + bh - 15))
             ui_tecla(s, x + bw - 78, y + bh - 17, "E", (self.t // 24) % 2 == 1)
             s.blit(ui_texto("CONTINUAR", UI_CREMA), (x + bw - 65, y + bh - 15))
             return
@@ -3410,12 +3585,20 @@ class Game:
         for i, l in enumerate(self._texto_dialogo(p)):
             if quedan <= 0:
                 break
-            s.blit(ui_texto(l[:quedan], UI_CREMA), (tx, y + 9 + i * 11))
+            with fuente_dialogo():
+                s.blit(ui_texto(l[:quedan], UI_CREMA), (tx, y + 9 + i * 11))
             quedan -= len(l)
-        if quedan > 0 and (self.t // 20) % 2 == 0:               # flechita para continuar
-            ax, ay = (x + w - 82 if der else x + w - 14), y + h - 10
-            for k in range(4):
-                ui_rect(s, UI_ORO, ax - 3 + k, ay + k, 7 - 2 * k, 1)
+        if quedan > 0:
+            bx = (x + w - 74) if der else (x + w - 10)
+            ew = ui_ancho("CONTINUAR") + 18
+            ex = bx - ew
+            ui_tecla(s, ex, y + h - 14, "E", (self.t // 24) % 2 == 1)
+            s.blit(ui_texto("CONTINUAR", UI_CREMA), (ex + 13, y + h - 12))
+            if m["i"] > 0:
+                qw = ui_ancho("RETROCEDER") + 18
+                qx = ex - qw - 6
+                ui_tecla(s, qx, y + h - 14, "Q", (self.t // 24) % 2 == 0)
+                s.blit(ui_texto("RETROCEDER", UI_CREMA), (qx + 13, y + h - 12))
 
     def _ui_modulos(self, s, m, x, y, w):
         for k in range(2):                                      # las 2 monedas
@@ -3509,7 +3692,6 @@ class Game:
             sy = (k * 53) % H
             ui_rect(s, (255, 214, 64) if (k + self.t // 10) % 3 else UI_CREMA, sx, sy, 1, 1)
         lineas = [("FIN", (255, 214, 64)), ("", None), ("¡Gracias!", UI_CREMA),
-                  ("Estamos listos para sus preguntas", UI_CREMA), ("", None),
                   ("DIRESA La Libertad · Ingeniería de Software CIIN1252P", UI_GRIS), (CREDITOS, UI_ORO)]
         yy = 50
         for texto, color in lineas:
@@ -3656,7 +3838,7 @@ class Game:
                 if en_fin:
                     return "salir"                              # tarjeta final: E cierra el juego
                 self._cine_mover(+1)
-            elif key in (pygame.K_a, pygame.K_LEFT):
+            elif key in (pygame.K_q, pygame.K_a, pygame.K_LEFT):
                 self._cine_mover(-1)
             elif key == pygame.K_ESCAPE:
                 if en_fin:
@@ -3954,9 +4136,9 @@ class Game:
                 col = UI_ORO if k == i else (62, 78, 116)
                 pygame.draw.rect(s, UI_LINEA, (x0 + k * 8 - 1, H - 10, 7, 7))
                 pygame.draw.rect(s, col, (x0 + k * 8, H - 9, 5, 5))
-            if i == 0:                                           # la ayuda solo aparece en la primera escena
-                ayu = ui_texto("E SIGUIENTE · ESC SALTAR", UI_GRIS)
-                s.blit(ayu, (W - ayu.get_width() - 5, H - 11))
+            txt_ayu = "E CONTINUAR · ESC SALTAR" if i == 0 else "E CONTINUAR · Q RETROCEDER · ESC SALTAR"
+            ayu = ui_texto(txt_ayu, UI_GRIS)
+            s.blit(ayu, (W - ayu.get_width() - 5, H - 11))
         elif c.get("final"):
             self._cine_tarjeta_fin(s, t)
         else:
@@ -4161,7 +4343,6 @@ class Game:
             sy = (k * 53) % H
             ui_rect(s, (255, 214, 64) if (k + t // 10) % 3 else UI_CREMA, sx, sy, 1, 1)
         lineas = [("FIN", (255, 214, 64)), ("", None), ("¡Gracias!", UI_CREMA),
-                  ("Estamos listos para sus preguntas", UI_CREMA), ("", None),
                   ("DIRESA La Libertad · Ingeniería de Software CIIN1252P", UI_GRIS), (CREDITOS, UI_ORO)]
         yy = 50
         for texto, color in lineas:
@@ -4561,7 +4742,8 @@ class Game:
     def _ui_controles(self, s):
         """Tarjeta cuadrada con todos los controles (H). Se cierra con cualquier tecla."""
         ui_rect(s, (0, 0, 0, 150), 0, 0, W, H)
-        filas = [(("W", "A", "S", "D"), "MOVERTE"), (("SHIFT",), "CORRER"), (("E",), "HABLAR / ENTRAR"),
+        filas = [(("W", "A", "S", "D"), "MOVERTE"), (("SHIFT",), "CORRER"), (("E",), "CONTINUAR / HABLAR"),
+                 (("Q",), "RETROCEDER PANTALLA"),
                  (("TAB",), "MOSTRAR LA MISIÓN"), (("M",), "SONIDO Y MÚSICA"), (("F11",), "PANTALLA COMPLETA"),
                  (("ESC",), "SALIR DEL JUEGO")]
         tx_off = max(sum(ui_tecla_ancho(k) + 2 for k in teclas) for teclas, _ in filas) + 18
