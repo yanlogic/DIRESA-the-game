@@ -2843,6 +2843,15 @@ class Game:
     # --- teclas, actualización y tecla E -------------------------------------
     def tecla(self, key):
         self._c23()
+        if key == pygame.K_F1:
+            anterior = self.desbloqueados
+            self.desbloqueados = min(len(CAPITULOS), self.desbloqueados + 1)
+            if self.desbloqueados > anterior:
+                self.buzon_nuevo = True
+                self.show_banner(f"F1: Capítulo {self.desbloqueados} desbloqueado")
+            else:
+                self.show_banner("F1: Todos los capítulos ya están desbloqueados")
+            return None
         if self.modal is not None:
             self._modal_tecla(key)
             return None
@@ -3102,11 +3111,7 @@ class Game:
                     dict(tipo="dialogo", quien="mariajose", emo="contento",
                          texto="Con el código temporal quedó registrada."),
                     dict(tipo="dialogo", quien="yo", emo="contento",
-                         texto="Así podemos seguir cualquier requisito: si algo cambia, sabemos qué más hay que revisar."),
-                    dict(tipo="tarjeta", titulo="¿Y SI EL PROFE ELIGE OTRO REQUISITO?", fuente="Tabla 38", icono="ok",
-                         lineas=[("Una buena segunda opción es la nota de rectificación:", UI_GRIS),
-                                 ("RF-005A / RF-005B → CU-004 → AtencionMedica y NotaRectificacion → filas F-06 a F-09.", UI_CREMA),
-                                 ("Ten el PDF del informe abierto en otra ventana por si piden ver la fila real.", UI_ORO)])]
+                         texto="Así podemos seguir cualquier requisito: si algo cambia, sabemos qué más hay que revisar.")]
                 self._abrir_modal(pags, self._fin_hilo)
                 return
         self._abrir_modal(pags)
@@ -4744,7 +4749,8 @@ class Game:
         ui_rect(s, (0, 0, 0, 150), 0, 0, W, H)
         filas = [(("W", "A", "S", "D"), "MOVERTE"), (("SHIFT",), "CORRER"), (("E",), "CONTINUAR / HABLAR"),
                  (("Q",), "RETROCEDER PANTALLA"),
-                 (("TAB",), "MOSTRAR LA MISIÓN"), (("M",), "SONIDO Y MÚSICA"), (("F11",), "PANTALLA COMPLETA"),
+                 (("TAB",), "MOSTRAR LA MISIÓN"), (("F1",), "DESBLOQUEAR CAPÍTULO"),
+                 (("M",), "SONIDO Y MÚSICA"), (("F11",), "PANTALLA COMPLETA"),
                  (("ESC",), "SALIR DEL JUEGO")]
         tx_off = max(sum(ui_tecla_ancho(k) + 2 for k in teclas) for teclas, _ in filas) + 18
         cw = tx_off + max(ui_ancho(t) for _, t in filas) + 14
