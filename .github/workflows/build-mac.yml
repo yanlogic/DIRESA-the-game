@@ -1,0 +1,42 @@
+name: Construir app de Mac
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest        # Mac con chip Apple (M1, M2, M3...)
+            nombre: apple-silicon
+          - os: macos-15-intel      # Mac con chip Intel
+            nombre: intel
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar pygame y PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pygame-ce pyinstaller
+
+      - name: Construir DIRESA.app
+        run: |
+          python -m PyInstaller --noconfirm --windowed --name DIRESA \
+            --add-data "assets:assets" --add-data "diagramas:diagramas" main.py
+
+      - name: Comprimir la app
+        run: ditto -c -k --keepParent dist/DIRESA.app DIRESA-mac-${{ matrix.nombre }}.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DIRESA-mac-${{ matrix.nombre }}
+          path: DIRESA-mac-${{ matrix.nombre }}.zip
